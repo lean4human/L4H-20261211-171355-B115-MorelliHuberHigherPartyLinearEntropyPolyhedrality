@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Four is the first included party count. The paper establishes the three-party case separately.",
+      "clause": "party_count",
+      "conclusion": "Each admissible party count has its own entropy space and must satisfy finite generation.",
+      "definitions": "The finite type of party labels matches the paper’s labels under a shift in the starting index.",
+      "dependencies": "The domain uses the finite label type and finite subsets in Lean and Mathlib.",
+      "hypotheses": "The lower bound four encodes the extension beyond the three-party case in the Outlook.",
+      "nonvacuity": "The outer range contains four, giving an explicit first party count subject to the conclusion.",
+      "quantifiers": "For every natural number at least four, the party count is fixed before the joint state is considered.",
+      "scope_and_credit": "Morelli and Huber ask about higher party counts in the second sentence of the Outlook.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Local dimension one is allowed. Mixed states and rank-deficient states are also included.",
+      "clause": "states_and_dimensions",
+      "conclusion": "Every complex positive semidefinite trace-one matrix in the chosen dimensions is included.",
+      "definitions": "The dependent product indexes a tensor product basis. Hermiticity, nonnegative quadratic form and unit trace define a density matrix.",
+      "dependencies": "The definition uses complex conjugation, finite sums, and the Mathlib matrix trace.",
+      "hypotheses": "The attainable set requires positive local dimensions. Hermiticity makes the quadratic form real, so its real part tests positivity.",
+      "nonvacuity": "All dimensions can equal one with the scalar matrix of entry one, which meets the density conditions.",
+      "quantifiers": "The dimension assignment is independent across all parties, and the state ranges over the joint space.",
+      "scope_and_credit": "These are the finite-dimensional joint states used by the authors in Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the full system the complement basis consists of a single empty assignment, so the sum returns the original matrix.",
+      "clause": "reduced_states",
+      "conclusion": "The resulting matrix is the reduced state after tracing out every party in the complement.",
+      "definitions": "Each entry sums the same complement basis label in the row and column while holding the retained labels fixed.",
+      "dependencies": "The computation uses the complementary product basis and a finite sum over that basis.",
+      "hypotheses": "The local dimension assignment gives finite product bases on the retained and complementary factors.",
+      "nonvacuity": "Singleton and full subsystems exist for every admissible party count and both have a defined reduction.",
+      "quantifiers": "The partial trace applies to every joint state and every nonempty coordinate subsystem.",
+      "scope_and_credit": "This is the complement partial trace defining the reduced state in Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pure marginals have zero entropy. In finite dimension the upper bound is one minus the reciprocal of the marginal dimension.",
+      "clause": "purity_and_entropy",
+      "conclusion": "Each real entropy coordinate equals one minus its marginal purity, including the full-system coordinate.",
+      "definitions": "Purity is the trace of the squared reduced state. Its real part is equal to it by Hermiticity.",
+      "dependencies": "The definition uses the previous partial trace, matrix multiplication, trace and real part.",
+      "hypotheses": "Each reduced density matrix inherits positivity and trace one, so its eigenvalues are nonnegative and sum to one.",
+      "nonvacuity": "A pure product state realizes zero in every coordinate simultaneously.",
+      "quantifiers": "Purity and linear entropy are evaluated separately for every nonempty subsystem.",
+      "scope_and_credit": "Both the linear entropy and its relation to purity come from Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full subsystem is retained. The empty reduction has entropy zero, so deleting that fixed coordinate preserves the geometry.",
+      "clause": "attainable_vectors",
+      "conclusion": "The set comprises all jointly attainable marginal linear entropy vectors over all finite local dimensions.",
+      "definitions": "The nonempty subsets index a real space of dimension two to the party count minus one.",
+      "dependencies": "The set uses the dimension labels, density condition and marginal purity defined above.",
+      "hypotheses": "Every local dimension is positive and a single joint density matrix supplies all coordinates of a given vector.",
+      "nonvacuity": "The zero vector is attained by the unique state when all local dimensions equal one.",
+      "quantifiers": "Membership is existential in the full local dimension assignment and density matrix, with equality on every coordinate.",
+      "scope_and_credit": "The coordinates and attainable set come from equation twenty-four and the finite-dimensional entropy sets in Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Taking closure allows limiting points as dimensions increase, including unit entropy where approached.",
+      "clause": "closed_convex_hull",
+      "conclusion": "The convex hull of the compact closure is closed in finite dimension and equals the closure of the convex hull.",
+      "definitions": "Lean takes the topological closure in the finite real coordinate space and then its real convex hull.",
+      "dependencies": "The equality of the two orders uses finite-dimensional compactness and preservation of convexity under closure.",
+      "hypotheses": "All marginal linear entropies lie in the closed unit interval, so the attainable set has compact closure.",
+      "nonvacuity": "The attained zero vector belongs to the resulting hull, giving an explicit member.",
+      "quantifiers": "For every admissible party count the operations act on the full set attained across dimensions.",
+      "scope_and_credit": "The order chosen in Lean is exactly the one in equation twenty-five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The generating set may depend on the party count and equality with the nonempty hull forces it to be nonempty.",
+      "clause": "polytope_question",
+      "conclusion": "The equality gives the affirmative direction. An admissible party count with a nonpolyhedral hull would disprove it.",
+      "definitions": "A polytope is the convex hull of a finite point set. A finite set of vectors supplies those points in Lean.",
+      "dependencies": "The finite point form uses Mathlib convex hull, and the finite halfspace wording follows from the characterization of bounded polyhedra.",
+      "hypotheses": "The hull lies in the unit cube, giving the equivalence with a finite intersection of closed affine halfspaces.",
+      "nonvacuity": "Four parties are in scope and the zero vector belongs to the hull, so an empty generator cannot establish equality.",
+      "quantifiers": "Every fixed party count at least four must admit its own finite set of generating points.",
+      "scope_and_credit": "The Outlook asks this question. Theorem A covers three parties and the later certificates cover particular four-party inequalities.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a823ef5503adb288b7c09350d25826a318a4f81f0ea9adba6d4c927dcb011992",
+  "repository": "lean4human/L4H-20261211-171355-B115-MorelliHuberHigherPartyLinearEntropyPolyhedrality",
+  "reviewer_operation": "site-review-yKulG0r61b4-3o9Nb57egeUQ_Ef3KjBkRtSGfc-O_yg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The Outlook asks whether the polytope property of the three-party hull extends to all higher party counts. The target quantifies from four upward and reconstructs the state space, marginal reduction, purity, entropy coordinates and the attainable set over varying finite dimensions from Section Two. It keeps the full coordinate and omits the fixed zero empty coordinate. Equation twenty-five supplies the closure and convex hull operations, and boundedness gives equivalence of the finite vertex and finite halfspace descriptions. The following sentence proposes a unified method and represents an independent question about deriving the inequalities.",
+  "source_digest": "80043c712e4140e0bfc3886d2d880fd5d182c77295fbec73483d6879ff503f2e",
+  "target_id": "proposition"
+}
