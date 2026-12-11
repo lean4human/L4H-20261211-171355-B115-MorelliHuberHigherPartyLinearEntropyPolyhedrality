@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-171355-B115-MorelliHuberHigherPartyLinearEntropyPolyhedrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix an integer $n\\ge4$ and write $[n]=\\{1,\\dots,n\\}$. For each choice of positive integers $d_1,\\dots,d_n$ and each density matrix $\\rho$ on $\\bigotimes_{i=1}^n\\mathbb C^{d_i}$, set $\\rho_S=\\operatorname{Tr}_{[n]\\setminus S}\\rho$, $p_S=\\operatorname{Tr}(\\rho_S^2)$ and $\\tau_S=1-p_S$ for every nonempty $S\\subseteq[n]$. The coordinates include the full system. Let $\\mathcal T_n\\subseteq\\mathbb R^{2^n-1}$ be the set of all such vectors $(\\tau_S)_{\\varnothing\\ne S\\subseteq[n]}$ as the local dimensions vary independently over all finite positive values and the density matrix varies over all states on the resulting space. Form the closed convex hull\n$$\n\\mathfrak L_n=\\operatorname{conv}(\\overline{\\mathcal T_n})=\\overline{\\operatorname{conv}(\\mathcal T_n)}.\n$$\nFor every fixed $n\\ge4$, does there exist a finite set $V_n\\subseteq\\mathbb R^{2^n-1}$ such that $\\mathfrak L_n=\\operatorname{conv}(V_n)$? Equivalently, do finitely many linear inequalities in the marginal linear entropies describe $\\mathfrak L_n$ exactly for each such $n$?",
+          "title": "Morelli–Huber’s question on polyhedrality of higher-party linear entropy hulls",
+          "value": "Decides whether the marginal linear entropies over arbitrary finite local dimensions admit an exact finite linear description for every fixed number of parties above three."
+        },
+        "zh": {
+          "statement": "固定整数 $n\\ge4$，记 $[n]=\\{1,\\dots,n\\}$。对任意正整数 $d_1,\\dots,d_n$ 及 $\\bigotimes_{i=1}^n\\mathbb C^{d_i}$ 上的任意密度矩阵 $\\rho$，对每个非空子集 $S\\subseteq[n]$ 取约化态 $\\rho_S=\\operatorname{Tr}_{[n]\\setminus S}\\rho$，记纯度 $p_S=\\operatorname{Tr}(\\rho_S^2)$，并令 $\\tau_S=1-p_S$。坐标包括全系统。令 $\\mathcal T_n\\subseteq\\mathbb R^{2^n-1}$ 为各局部维度独立遍历所有有限正整数、密度矩阵遍历相应空间上所有量子态时得到的向量 $(\\tau_S)_{\\varnothing\\ne S\\subseteq[n]}$ 的集合。取闭凸包\n$$\n\\mathfrak L_n=\\operatorname{conv}(\\overline{\\mathcal T_n})=\\overline{\\operatorname{conv}(\\mathcal T_n)}.\n$$\n对每个固定的 $n\\ge4$，是否存在有限集 $V_n\\subseteq\\mathbb R^{2^n-1}$，使得 $\\mathfrak L_n=\\operatorname{conv}(V_n)$？等价地，对每个这样的 $n$，能否用有限个关于边缘线性熵的线性不等式恰好刻画 $\\mathfrak L_n$？",
+          "title": "Morelli–Huber 高方边缘线性熵凸包的多面体性",
+          "value": "判定对每个大于三的固定方数，任意有限局部维度下的边缘线性熵闭凸包是否都能由有限个线性不等式精确刻画。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Simon Morelli",
+          "Felix Huber"
+        ],
+        "locator": "Section Six, Outlook, first paragraph, second sentence. The hull is defined in Section Two, equation twenty-five.",
+        "path": "README.md",
+        "prior_credit": "Theorem A gives the complete three-party hull. The four-party separation certificate, its stronger lower bound and the distinguished-party inequality under cut constraints give partial results. Polyhedrality for more than three parties remains open in the cited materials.",
+        "revision": "a3841f4d6b685941a41931b1ffaa188ec554f487",
+        "sha256": "80043c712e4140e0bfc3886d2d880fd5d182c77295fbec73483d6879ff503f2e"
+      },
+      "state": "preparing",
+      "target_digest": "a802b8994b96c121e77017bcbfa175737a0b2a8651132077f6bba5c3ab93b53a"
+    }
+  }
 }
