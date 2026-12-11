@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix an integer $n\\ge4$ and write $[n]=\\{1,\\dots,n\\}$.",
+      "id": "party_count",
+      "lean_fragment": "∀ n : ℕ, 4 ≤ n →\n  let Subsystem := {S : Finset (Fin n) // S.Nonempty}\n  let EntropyVector := Subsystem → ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number of parties is a fixed integer $n\\ge 4$ for each hull. Each local Hilbert space is $\\mathbb C^{d_i}$ for a positive integer $d_i$. The dimensions may vary independently over all finite values. A state is any positive semidefinite complex density matrix of trace one on the tensor product.",
+      "id": "states_and_dimensions",
+      "lean_fragment": "let Basis := fun d : Fin n → ℕ => (i : Fin n) → Fin (d i)\n  let SubsystemBasis := fun (d : Fin n → ℕ) (S : Finset (Fin n)) =>\n    (i : {i : Fin n // i ∈ S}) → Fin (d i.val)\n  let isDensity := fun (d : Fin n → ℕ) (ρ : Matrix (Basis d) (Basis d) ℂ) =>\n    (∀ x y : Basis d, ρ y x = star (ρ x y)) ∧\n    (∀ v : Basis d → ℂ,\n      0 ≤ Complex.re (Finset.sum Finset.univ (fun x : Basis d =>\n        Finset.sum Finset.univ (fun y : Basis d => star (v x) * ρ x y * v y)))) ∧\n    Matrix.trace ρ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "set $\\rho_S=\\operatorname{Tr}_{[n]\\setminus S}\\rho$",
+      "id": "reduced_states",
+      "lean_fragment": "let partialTrace := fun (d : Fin n → ℕ) (ρ : Matrix (Basis d) (Basis d) ℂ)\n      (S : Finset (Fin n)) =>\n    let ComplementBasis := (i : {i : Fin n // i ∉ S}) → Fin (d i.val)\n    let combine : SubsystemBasis d S → ComplementBasis → Basis d :=\n      fun a c i => if h : i ∈ S then a ⟨i, h⟩ else c ⟨i, h⟩\n    show Matrix (SubsystemBasis d S) (SubsystemBasis d S) ℂ from\n      fun a b => Finset.sum Finset.univ (fun c : ComplementBasis => ρ (combine a c) (combine b c))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$p_S=\\operatorname{Tr}(\\rho_S^2)$ and $\\tau_S=1-p_S$ for every nonempty $S\\subseteq[n]$.",
+      "id": "purity_and_entropy",
+      "lean_fragment": "let marginalPurity := fun (d : Fin n → ℕ) (ρ : Matrix (Basis d) (Basis d) ℂ)\n      (S : Finset (Fin n)) =>\n    let σ : Matrix (SubsystemBasis d S) (SubsystemBasis d S) ℂ := partialTrace d ρ S\n    Complex.re (Matrix.trace (σ * σ))\n  let entropySet : Set EntropyVector :=\n    {v | ∃ (d : Fin n → ℕ) (ρ : Matrix (Basis d) (Basis d) ℂ),\n      (∀ i : Fin n, 0 < d i) ∧ isDensity d ρ ∧\n      ∀ S : Subsystem, v S = 1 - marginalPurity d ρ S.val}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coordinates include the full system. Let $\\mathcal T_n\\subseteq\\mathbb R^{2^n-1}$ be the set of all such vectors $(\\tau_S)_{\\varnothing\\ne S\\subseteq[n]}$ as the local dimensions vary independently over all finite positive values and the density matrix varies over all states on the resulting space.",
+      "id": "attainable_vectors",
+      "lean_fragment": "let entropySet : Set EntropyVector :=\n    {v | ∃ (d : Fin n → ℕ) (ρ : Matrix (Basis d) (Basis d) ℂ),\n      (∀ i : Fin n, 0 < d i) ∧ isDensity d ρ ∧\n      ∀ S : Subsystem, v S = 1 - marginalPurity d ρ S.val}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Form the closed convex hull\n$$\n\\mathfrak L_n=\\operatorname{conv}(\\overline{\\mathcal T_n})=\\overline{\\operatorname{conv}(\\mathcal T_n)}.\n$$",
+      "id": "closed_convex_hull",
+      "lean_fragment": "let entropyHull := convexHull ℝ (closure entropySet)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every fixed $n\\ge4$, does there exist a finite set $V_n\\subseteq\\mathbb R^{2^n-1}$ such that $\\mathfrak L_n=\\operatorname{conv}(V_n)$? Equivalently, do finitely many linear inequalities in the marginal linear entropies describe $\\mathfrak L_n$ exactly for each such $n$?",
+      "id": "polytope_question",
+      "lean_fragment": "  ∃ vertices : Finset EntropyVector,\n    entropyHull = convexHull ℝ (vertices : Set EntropyVector)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a3841f4d6b685941a41931b1ffaa188ec554f487",
+  "reading": {
+    "en": {
+      "contribution": "The proposition asks whether, for every fixed number of at least four parties, finitely many points generate the closed convex hull of the marginal linear entropy vectors. The coordinates include the full system and come from all density matrices in finite positive local dimensions.",
+      "credit": "Simon Morelli and Felix Huber posed the higher-party question and characterized the three-party hull in Theorem A. TrureTuring follow-up work gives four-party separation bounds and a separate inequality for convex mixtures under specified separability or partial transpose conditions.",
+      "motivation": "The exact three-party description raises the question of whether finitely many inequalities still suffice when there are more parties and the local dimensions vary independently over all finite positive values.",
+      "statement": "Fix an integer $n\\ge4$ and write $[n]=\\{1,\\dots,n\\}$. For each choice of positive integers $d_1,\\dots,d_n$ and each density matrix $\\rho$ on $\\bigotimes_{i=1}^n\\mathbb C^{d_i}$, set $\\rho_S=\\operatorname{Tr}_{[n]\\setminus S}\\rho$, $p_S=\\operatorname{Tr}(\\rho_S^2)$ and $\\tau_S=1-p_S$ for every nonempty $S\\subseteq[n]$. The coordinates include the full system. Let $\\mathcal T_n\\subseteq\\mathbb R^{2^n-1}$ be the set of all such vectors $(\\tau_S)_{\\varnothing\\ne S\\subseteq[n]}$ as the local dimensions vary independently over all finite positive values and the density matrix varies over all states on the resulting space. Form the closed convex hull\n$$\n\\mathfrak L_n=\\operatorname{conv}(\\overline{\\mathcal T_n})=\\overline{\\operatorname{conv}(\\mathcal T_n)}.\n$$\nFor every fixed $n\\ge4$, does there exist a finite set $V_n\\subseteq\\mathbb R^{2^n-1}$ such that $\\mathfrak L_n=\\operatorname{conv}(V_n)$? Equivalently, do finitely many linear inequalities in the marginal linear entropies describe $\\mathfrak L_n$ exactly for each such $n$?",
+      "title": "Morelli–Huber’s question on polyhedrality of higher-party linear entropy hulls"
+    },
+    "zh": {
+      "contribution": "本命题询问对每个固定的至少四方的方数，是否都有有限个点生成边缘线性熵向量的闭凸包。坐标包含全系统，量子态遍历所有有限正局部维度下的密度矩阵。",
+      "credit": "Simon Morelli 与 Felix Huber 在展望中提出高方问题，并在定理 A 中完整刻画三方凸包。TrureTuring 后续工作给出四方分离下界，以及对满足指定可分性或部分转置条件的态所生成的凸包成立的不等式。",
+      "motivation": "三方边缘线性熵的闭凸包已有完整刻画。各局部维度可独立取遍有限正整数时，自然要问增加方数后，有限个线性不等式是否仍足以给出精确刻画。",
+      "statement": "固定整数 $n\\ge4$，记 $[n]=\\{1,\\dots,n\\}$。对任意正整数 $d_1,\\dots,d_n$ 及 $\\bigotimes_{i=1}^n\\mathbb C^{d_i}$ 上的任意密度矩阵 $\\rho$，对每个非空子集 $S\\subseteq[n]$ 取约化态 $\\rho_S=\\operatorname{Tr}_{[n]\\setminus S}\\rho$，记纯度 $p_S=\\operatorname{Tr}(\\rho_S^2)$，并令 $\\tau_S=1-p_S$。坐标包括全系统。令 $\\mathcal T_n\\subseteq\\mathbb R^{2^n-1}$ 为各局部维度独立遍历所有有限正整数、密度矩阵遍历相应空间上所有量子态时得到的向量 $(\\tau_S)_{\\varnothing\\ne S\\subseteq[n]}$ 的集合。取闭凸包\n$$\n\\mathfrak L_n=\\operatorname{conv}(\\overline{\\mathcal T_n})=\\overline{\\operatorname{conv}(\\mathcal T_n)}.\n$$\n对每个固定的 $n\\ge4$，是否存在有限集 $V_n\\subseteq\\mathbb R^{2^n-1}$，使得 $\\mathfrak L_n=\\operatorname{conv}(V_n)$？等价地，对每个这样的 $n$，能否用有限个关于边缘线性熵的线性不等式恰好刻画 $\\mathfrak L_n$？",
+      "title": "Morelli–Huber 高方边缘线性熵凸包的多面体性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-171355-B115-MorelliHuberHigherPartyLinearEntropyPolyhedrality",
+  "review_scope": {
+    "boundary_cases": "Local dimension one and the first eligible party count of four are included. The full-system coordinate is retained and the empty subsystem contributes a constant zero coordinate.",
+    "correspondence": {
+      "conclusion": "For every such party count, the closed convex hull of marginal linear entropy vectors equals the convex hull of some finite set in the same real coordinate space.",
+      "correspondence": "The dependent product indexes a tensor product basis. A sum over common complementary labels is partial trace, and the real trace of the squared reduction is purity. Closure followed by convexification and the finite generating set give the source hull and polytope condition.",
+      "definitions": "Section Two defines the reduced state by tracing over its complement and linear entropy as one minus its purity. Equation twenty-five gives the convex hull of the closure of the finite-dimensional attainable set.",
+      "hypotheses": "For every fixed number of parties at least four, the finite positive local dimensions vary independently and all complex positive semidefinite matrices of trace one on the joint space are allowed.",
+      "reviewer": "site-review-yKulG0r61b4-3o9Nb57egeUQ_Ef3KjBkRtSGfc-O_yg",
+      "scope": "The target fixes the affirmative higher-party statement. Theorem A describes three parties. The four-party follow-ups give separation bounds and an inequality under cut constraints. The next Outlook sentence asks a distinct question about deriving all inequalities by a unified method.",
+      "source_statement": "The second sentence of the first Outlook paragraph asks whether the polytope property persists for more parties. Its antecedent is the three-party closed convex hull with a finite linear description."
+    },
+    "dependencies": "Mathlib supplies the matrix, complex, finite set, closure and convex hull operations. Compactness and the finite-dimensional characterization of polytopes justify the equivalent halfspace wording.",
+    "domains": "The party counts and local dimensions are natural numbers with the stated bounds. States have complex matrix entries and entropy vectors have real coordinates indexed by nonempty subsets.",
+    "nonvacuity": "For every admissible party count, taking all local dimensions equal to one and the scalar matrix with entry one gives the zero entropy vector and a point in the hull.",
+    "preparer": "site-publication-a3841f4d6b685941a41931b1ffaa188ec554f487",
+    "reviewer": "site-review-yKulG0r61b4-3o9Nb57egeUQ_Ef3KjBkRtSGfc-O_yg",
+    "source_sha256": "80043c712e4140e0bfc3886d2d880fd5d182c77295fbec73483d6879ff503f2e",
+    "target_digest": "a802b8994b96c121e77017bcbfa175737a0b2a8651132077f6bba5c3ab93b53a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Simon Morelli",
+      "Felix Huber"
+    ],
+    "locator": "Section Six, Outlook, first paragraph, second sentence. The hull is defined in Section Two, equation twenty-five.",
+    "path": "README.md",
+    "prior_credit": "Theorem A gives the complete three-party hull. The four-party separation certificate, its stronger lower bound and the distinguished-party inequality under cut constraints give partial results. Polyhedrality for more than three parties remains open in the cited materials.",
+    "revision": "a3841f4d6b685941a41931b1ffaa188ec554f487",
+    "sha256": "80043c712e4140e0bfc3886d2d880fd5d182c77295fbec73483d6879ff503f2e"
+  },
+  "source_digest": "80043c712e4140e0bfc3886d2d880fd5d182c77295fbec73483d6879ff503f2e",
+  "sources": {
+    "README.md": {
+      "sha256": "80043c712e4140e0bfc3886d2d880fd5d182c77295fbec73483d6879ff503f2e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ n : ℕ, 4 ≤ n →\n  let Subsystem := {S : Finset (Fin n) // S.Nonempty}\n  let EntropyVector := Subsystem → ℝ\n  let Basis := fun d : Fin n → ℕ => (i : Fin n) → Fin (d i)\n  let SubsystemBasis := fun (d : Fin n → ℕ) (S : Finset (Fin n)) =>\n    (i : {i : Fin n // i ∈ S}) → Fin (d i.val)\n  let isDensity := fun (d : Fin n → ℕ) (ρ : Matrix (Basis d) (Basis d) ℂ) =>\n    (∀ x y : Basis d, ρ y x = star (ρ x y)) ∧\n    (∀ v : Basis d → ℂ,\n      0 ≤ Complex.re (Finset.sum Finset.univ (fun x : Basis d =>\n        Finset.sum Finset.univ (fun y : Basis d => star (v x) * ρ x y * v y)))) ∧\n    Matrix.trace ρ = 1\n  let partialTrace := fun (d : Fin n → ℕ) (ρ : Matrix (Basis d) (Basis d) ℂ)\n      (S : Finset (Fin n)) =>\n    let ComplementBasis := (i : {i : Fin n // i ∉ S}) → Fin (d i.val)\n    let combine : SubsystemBasis d S → ComplementBasis → Basis d :=\n      fun a c i => if h : i ∈ S then a ⟨i, h⟩ else c ⟨i, h⟩\n    show Matrix (SubsystemBasis d S) (SubsystemBasis d S) ℂ from\n      fun a b => Finset.sum Finset.univ (fun c : ComplementBasis => ρ (combine a c) (combine b c))\n  let marginalPurity := fun (d : Fin n → ℕ) (ρ : Matrix (Basis d) (Basis d) ℂ)\n      (S : Finset (Fin n)) =>\n    let σ : Matrix (SubsystemBasis d S) (SubsystemBasis d S) ℂ := partialTrace d ρ S\n    Complex.re (Matrix.trace (σ * σ))\n  let entropySet : Set EntropyVector :=\n    {v | ∃ (d : Fin n → ℕ) (ρ : Matrix (Basis d) (Basis d) ℂ),\n      (∀ i : Fin n, 0 < d i) ∧ isDensity d ρ ∧\n      ∀ S : Subsystem, v S = 1 - marginalPurity d ρ S.val}\n  let entropyHull := convexHull ℝ (closure entropySet)\n  ∃ vertices : Finset EntropyVector,\n    entropyHull = convexHull ℝ (vertices : Set EntropyVector)\n\n)\n",
+    "state": "preparing",
+    "target_digest": "a802b8994b96c121e77017bcbfa175737a0b2a8651132077f6bba5c3ab93b53a"
+  },
+  "target_id": "proposition"
+}

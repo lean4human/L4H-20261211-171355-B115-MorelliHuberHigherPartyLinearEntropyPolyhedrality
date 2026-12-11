@@ -24,6 +24,30 @@
           "value": "判定对每个大于三的固定方数，任意有限局部维度下的边缘线性熵闭凸包是否都能由有限个线性不等式精确刻画。"
         }
       },
+      "review": {
+        "boundary_cases": "Local dimension one and the first eligible party count of four are included. The full-system coordinate is retained and the empty subsystem contributes a constant zero coordinate.",
+        "correspondence": {
+          "conclusion": "For every such party count, the closed convex hull of marginal linear entropy vectors equals the convex hull of some finite set in the same real coordinate space.",
+          "correspondence": "The dependent product indexes a tensor product basis. A sum over common complementary labels is partial trace, and the real trace of the squared reduction is purity. Closure followed by convexification and the finite generating set give the source hull and polytope condition.",
+          "definitions": "Section Two defines the reduced state by tracing over its complement and linear entropy as one minus its purity. Equation twenty-five gives the convex hull of the closure of the finite-dimensional attainable set.",
+          "hypotheses": "For every fixed number of parties at least four, the finite positive local dimensions vary independently and all complex positive semidefinite matrices of trace one on the joint space are allowed.",
+          "reviewer": "site-review-yKulG0r61b4-3o9Nb57egeUQ_Ef3KjBkRtSGfc-O_yg",
+          "scope": "The target fixes the affirmative higher-party statement. Theorem A describes three parties. The four-party follow-ups give separation bounds and an inequality under cut constraints. The next Outlook sentence asks a distinct question about deriving all inequalities by a unified method.",
+          "source_statement": "The second sentence of the first Outlook paragraph asks whether the polytope property persists for more parties. Its antecedent is the three-party closed convex hull with a finite linear description."
+        },
+        "dependencies": "Mathlib supplies the matrix, complex, finite set, closure and convex hull operations. Compactness and the finite-dimensional characterization of polytopes justify the equivalent halfspace wording.",
+        "domains": "The party counts and local dimensions are natural numbers with the stated bounds. States have complex matrix entries and entropy vectors have real coordinates indexed by nonempty subsets.",
+        "evidence": {
+          "audit_sha256": "422b95a0f0c890c4c684023b41d664b31ed845650e1e476653a3c08fef11f421",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a823ef5503adb288b7c09350d25826a318a4f81f0ea9adba6d4c927dcb011992"
+        },
+        "nonvacuity": "For every admissible party count, taking all local dimensions equal to one and the scalar matrix with entry one gives the zero entropy vector and a point in the hull.",
+        "preparer": "site-publication-a3841f4d6b685941a41931b1ffaa188ec554f487",
+        "reviewer": "site-review-yKulG0r61b4-3o9Nb57egeUQ_Ef3KjBkRtSGfc-O_yg",
+        "source_sha256": "80043c712e4140e0bfc3886d2d880fd5d182c77295fbec73483d6879ff503f2e",
+        "target_digest": "a802b8994b96c121e77017bcbfa175737a0b2a8651132077f6bba5c3ab93b53a"
+      },
       "source": {
         "authors": [
           "Simon Morelli",
@@ -35,7 +59,7 @@
         "revision": "a3841f4d6b685941a41931b1ffaa188ec554f487",
         "sha256": "80043c712e4140e0bfc3886d2d880fd5d182c77295fbec73483d6879ff503f2e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a802b8994b96c121e77017bcbfa175737a0b2a8651132077f6bba5c3ab93b53a"
     }
   }
